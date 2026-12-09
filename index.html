@@ -46,6 +46,8 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: var(--nav-offset, 4.5rem);
+  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -54,6 +56,8 @@ body {
   font-family: var(--sans);
   font-size: 16px;
   line-height: 1.6;
+  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 img {
@@ -126,6 +130,7 @@ nav {
   flex-direction: column;
   justify-content: center;
   min-height: clamp(540px, 94vh, 780px);
+  min-height: clamp(540px, 94svh, 780px);
 }
 
 .hero-inner {
@@ -558,6 +563,7 @@ footer a:hover {
 .lb-overlay img {
   max-width: 90vw;
   max-height: 90vh;
+  max-height: 90dvh;
   object-fit: contain;
   border-radius: 0.5rem;
 }
@@ -648,10 +654,13 @@ button:focus-visible {
 
   nav {
     padding: 0.7rem 1rem;
+    background: rgba(22,18,31,0.98);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 
   .nav-links a {
-    padding: 0.2rem 0.55rem;
+    padding: 0.45rem 0.55rem;
     font-size: 0.78rem;
   }
 
@@ -659,6 +668,7 @@ button:focus-visible {
     padding-top: 6.75rem;
     padding-bottom: 1.75rem;
     min-height: 600px;
+    min-height: 92svh;
   }
 
   .section-wrap {
@@ -771,7 +781,7 @@ button:focus-visible {
     </div>
 
     <div class="about-photos">
-      <img src="images/hero.jpeg" alt="Leora Soibelman at the US Open" class="gallery-img" />
+      <img src="images/hero.jpeg" alt="Leora Soibelman at the US Open" class="gallery-img" loading="lazy" decoding="async" />
     </div>
   </div>
 </div>
@@ -920,9 +930,9 @@ button:focus-visible {
       <div class="project-cat">Photography · Sports</div>
       <h3>Sports Photography</h3>
       <div class="gallery sports">
-        <img src="images/sports7.jpg" alt="Sports" class="gallery-img" />
-        <img src="images/sports4.jpg" alt="Sports" class="gallery-img" />
-        <img src="images/sports8.jpg" alt="Sports" class="gallery-img" />
+        <img src="images/sports7.jpg" alt="Sports" class="gallery-img" loading="lazy" decoding="async" />
+        <img src="images/sports4.jpg" alt="Sports" class="gallery-img" loading="lazy" decoding="async" />
+        <img src="images/sports8.jpg" alt="Sports" class="gallery-img" loading="lazy" decoding="async" />
       </div>
 
     </div>
@@ -931,14 +941,14 @@ button:focus-visible {
       <div class="project-cat">Photography · Landscape</div>
       <h3>Landscape Photography</h3>
       <div class="gallery landscape">
-        <img src="images/landscape1.jpg" alt="Landscape" class="gallery-img" />
-        <img src="images/landscape2.jpg" alt="Landscape" class="gallery-img" />
-        <img src="images/landscape3.jpg" alt="Landscape" class="gallery-img" />
-        <img src="images/landscape4.jpg" alt="Landscape" class="gallery-img" />
-        <img src="images/landscape6.jpg" alt="Landscape" class="gallery-img" />
-        <img src="images/landscape9.jpg" alt="Landscape" class="gallery-img" />
-        <img src="images/landscape13.jpg" alt="Landscape" class="gallery-img" />
-        <img src="images/landscape17.jpg" alt="Landscape" class="gallery-img" />
+        <img src="images/landscape1.jpg" alt="Landscape" class="gallery-img" loading="lazy" decoding="async" />
+        <img src="images/landscape2.jpg" alt="Landscape" class="gallery-img" loading="lazy" decoding="async" />
+        <img src="images/landscape3.jpg" alt="Landscape" class="gallery-img" loading="lazy" decoding="async" />
+        <img src="images/landscape4.jpg" alt="Landscape" class="gallery-img" loading="lazy" decoding="async" />
+        <img src="images/landscape6.jpg" alt="Landscape" class="gallery-img" loading="lazy" decoding="async" />
+        <img src="images/landscape9.jpg" alt="Landscape" class="gallery-img" loading="lazy" decoding="async" />
+        <img src="images/landscape13.jpg" alt="Landscape" class="gallery-img" loading="lazy" decoding="async" />
+        <img src="images/landscape17.jpg" alt="Landscape" class="gallery-img" loading="lazy" decoding="async" />
       </div>
 
     </div>
