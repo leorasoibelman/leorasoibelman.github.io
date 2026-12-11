@@ -76,8 +76,7 @@ nav {
   flex-wrap: wrap;
   gap: 0.4rem;
   padding: 0.8rem clamp(1.25rem, 5vw, 3rem);
-  background: rgba(22,18,31,0.92);
-  backdrop-filter: blur(12px);
+  background: var(--bg);
   border-bottom: 1px solid var(--border);
   z-index: 100;
 }
@@ -207,14 +206,6 @@ nav {
   clip-path: inset(0 -100vmax);
 }
 
-#projects .project-card {
-  background: var(--bg);
-}
-
-#projects .project-card.featured {
-  background: var(--surface);
-}
-
 .section-header {
   display: flex;
   align-items: center;
@@ -332,53 +323,98 @@ nav {
 
 /* WORK */
 
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 0.75rem;
+.work-strip {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: clamp(1.25rem,5vw,3rem);
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  margin: 0 calc(-1 * clamp(1.25rem,5vw,3rem));
+  padding: 0 clamp(1.25rem,5vw,3rem) 0.5rem;
 }
 
-.project-card {
-  background: var(--bg-2);
-  padding: 1.1rem;
-  border-radius: 0.5rem;
+.work-strip::-webkit-scrollbar {
+  display: none;
 }
 
-.project-card.wide {
-  grid-column: 1 / -1;
+.work-frame {
+  flex: 0 0 min(540px, 85vw);
+  scroll-snap-align: start;
 }
 
-.project-card.featured {
+.work-cover {
+  display: block;
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.work-cover-plain {
   background: var(--surface);
 }
 
-.featured-inner {
-  display: grid;
-  grid-template-columns: 1.6fr 1fr;
-  gap: 1.5rem;
-  align-items: center;
+.work-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
-.project-cat {
-  font-size: 0.66rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 0.35rem;
+.work-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10,8,15,0.72) 0%, rgba(10,8,15,0) 55%);
 }
 
-.project-card h3 {
+.work-cover-title {
+  position: absolute;
+  left: 1.1rem;
+  right: 3.25rem;
+  bottom: 0.95rem;
+  z-index: 1;
   font-family: var(--serif);
-  font-size: 0.98rem;
-  margin-bottom: 0.3rem;
-  line-height: 1.3;
+  font-size: 2rem;
+  line-height: 1.15;
+  color: #fff;
 }
 
-.project-card p {
-  font-size: 0.83rem;
+.work-play {
+  position: absolute;
+  right: 1.1rem;
+  bottom: 1rem;
+  z-index: 1;
+  color: #fff;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.work-frame h3 {
+  font-family: var(--serif);
+  font-size: 1.375rem;
+  line-height: 1.25;
+  margin: 0.9rem 0 0.35rem;
+}
+
+.work-frame p {
+  font-size: 0.92rem;
   color: var(--muted);
   line-height: 1.55;
+}
+
+.photo-block {
+  margin-top: 2.25rem;
+}
+
+.photo-block h3 {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  line-height: 1.3;
+  margin-bottom: 0.3rem;
 }
 
 .award-note {
@@ -391,24 +427,20 @@ nav {
 .video-wrap {
   position: relative;
   width: 100%;
-  padding-top: 56.25%;
+  aspect-ratio: 16 / 9;
   margin-bottom: 0.7rem;
   background: #000;
-  border-radius: 0.35rem;
   overflow: hidden;
 }
 
-.featured-inner .video-wrap {
-  margin-bottom: 0;
-}
 
 .video-wrap iframe {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100%;
   height: 100%;
   border: none;
+  display: block;
 }
 
 .gallery {
@@ -432,7 +464,6 @@ nav {
   display: block;
   cursor: zoom-in;
   transition: opacity 0.2s;
-  border-radius: 0.3rem;
 }
 
 .gallery-img:hover {
@@ -531,7 +562,6 @@ footer a:hover {
   max-height: 90vh;
   max-height: 90dvh;
   object-fit: contain;
-  border-radius: 0.5rem;
 }
 
 .lb-close {
@@ -559,16 +589,6 @@ button:focus-visible {
   outline-offset: 4px;
 }
 
-@media (hover: hover) {
-  .project-card {
-    transition: background 0.2s ease;
-  }
-
-  .project-card:not(.featured):hover {
-    background: var(--surface);
-  }
-}
-
 /* TABLET */
 
 @media (max-width: 900px) {
@@ -588,15 +608,6 @@ button:focus-visible {
     aspect-ratio: 1;
   }
 
-  .projects-grid {
-    grid-template-columns: repeat(2,1fr);
-  }
-
-  .featured-inner {
-    grid-template-columns: 1fr;
-    gap: 0.75rem;
-  }
-
   .gallery.sports {
     grid-template-columns: repeat(3,1fr);
   }
@@ -614,26 +625,53 @@ button:focus-visible {
   }
 
   nav {
-    padding: 0.7rem 1rem;
-    background: rgba(22,18,31,0.98);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.1rem;
+    padding: 0.55rem 1.25rem 0.5rem;
+    background: var(--bg);
+  }
+
+  .nav-name {
+    font-size: 0.95rem;
+    line-height: 1.3;
+  }
+
+  .nav-links {
+    gap: 1.25rem;
   }
 
   .nav-links a {
-    padding: 0.45rem 0.55rem;
-    font-size: 0.78rem;
+    padding: 0.25rem 0;
+    font-size: 0.8rem;
   }
 
   #hero {
-    padding-top: 6.75rem;
-    padding-bottom: 1.75rem;
-    min-height: 600px;
-    min-height: 92svh;
+    padding-top: 6.25rem;
+    padding-bottom: 2.5rem;
+    min-height: 0;
+  }
+
+  .hero-name {
+    font-size: 2.05rem;
+  }
+
+  .hero-banner::after {
+    background:
+      linear-gradient(to right, rgba(22,18,31,0.95) 0%, rgba(22,18,31,0.82) 52%, rgba(22,18,31,0.45) 100%),
+      linear-gradient(to bottom, rgba(22,18,31,0.45) 0%, rgba(22,18,31,0) 32%, rgba(22,18,31,0.55) 78%, var(--bg) 100%);
   }
 
   .section-wrap {
-    padding: 1.75rem 1.25rem;
+    padding: 1.4rem 1.25rem;
+  }
+
+  .section-header {
+    margin-bottom: 0.75rem;
+  }
+
+  #experience .exp-item:first-child {
+    padding-top: 0.25rem;
   }
 
   .exp-item {
@@ -642,20 +680,52 @@ button:focus-visible {
     padding: 0.9rem 0;
   }
 
-  .projects-grid {
-    grid-template-columns: 1fr;
+  .work-strip {
+    gap: 1rem;
+  }
+
+  .work-frame {
+    flex-basis: min(330px, 85vw);
+  }
+
+  .work-cover-title {
+    font-size: 1.625rem;
+    left: 0.9rem;
+    bottom: 0.8rem;
+  }
+
+  .work-play {
+    right: 0.9rem;
+    bottom: 0.85rem;
+  }
+
+  .work-frame h3 {
+    font-size: 1.25rem;
   }
 
   .skills-list {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 1rem;
+    row-gap: 0.15rem;
+    font-size: 0.85rem;
+    line-height: 1.45;
+  }
+
+  .skills-list li:last-child {
+    grid-column: 1 / -1;
   }
 
   .gallery.sports {
     grid-template-columns: repeat(2,1fr);
   }
 
+  .gallery.sports .gallery-img:last-child {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 10;
+  }
+
   .gallery.landscape {
-    grid-template-columns: repeat(3,1fr);
+    grid-template-columns: repeat(2,1fr);
   }
 
   footer {
@@ -833,76 +903,78 @@ button:focus-visible {
     <span class="section-label">Work</span>
   </div>
 
-  <div class="projects-grid">
-    <div class="project-card wide featured">
-      <div class="featured-inner">
-        <div class="video-wrap">
-          <iframe src="https://www.youtube.com/embed/mvjqtEFTc0M" title="International Women’s Day" loading="lazy" allowfullscreen></iframe>
-        </div>
-        <div>
-          <div class="project-cat">Featured</div>
-          <h3>University of Edinburgh Sports Union: International Women's Day</h3>
-          <p>A short produced for the University of Edinburgh Sports Union to mark International Women's Day.</p>
-        </div>
-      </div>
-    </div>
+  <div class="work-strip">
+    <article class="work-frame">
+      <a class="work-cover" href="https://www.youtube.com/watch?v=mvjqtEFTc0M" target="_blank" rel="noopener" aria-label="Watch University of Edinburgh Sports Union: International Women's Day on YouTube">
+        <img src="https://i.ytimg.com/vi/mvjqtEFTc0M/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/mvjqtEFTc0M/hqdefault.jpg'" alt="" loading="lazy" decoding="async" />
+        <span class="work-cover-title">University of Edinburgh Sports Union: International Women's Day</span>
+        <span class="work-play" aria-hidden="true">&#9654;</span>
+      </a>
+      <h3>University of Edinburgh Sports Union: International Women's Day</h3>
+      <p>A short produced for the University of Edinburgh Sports Union to mark International Women's Day.</p>
+    </article>
 
-    <div class="project-card">
-      <div class="video-wrap">
-        <iframe src="https://www.youtube.com/embed/ynhiHpwuA4I" title="TARASPOTTING" loading="lazy" allowfullscreen></iframe>
-      </div>
-      <div class="project-cat">Narrative</div>
+    <article class="work-frame">
+      <a class="work-cover" href="https://www.youtube.com/watch?v=ynhiHpwuA4I" target="_blank" rel="noopener" aria-label="Watch TARASPOTTING on YouTube">
+        <img src="https://i.ytimg.com/vi/ynhiHpwuA4I/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/ynhiHpwuA4I/hqdefault.jpg'" alt="" loading="lazy" decoding="async" />
+        <span class="work-cover-title">TARASPOTTING</span>
+        <span class="work-play" aria-hidden="true">&#9654;</span>
+      </a>
       <h3>TARASPOTTING</h3>
       <p>A mockumentary following an Edinburgh student with an overbearing ego and a cast of misfit actors as she attempts to direct a film inspired by Trainspotting.</p>
       <div class="award-note">🏆 RTS Scotland 2025, NaSTA Bronze 2024</div>
-    </div>
+    </article>
 
-    <div class="project-card">
-      <div class="video-wrap">
-        <iframe src="https://www.youtube.com/embed/Babdx26SjiU" title="Shapes of Days trailer" loading="lazy" allowfullscreen></iframe>
-      </div>
-      <div class="project-cat">Narrative</div>
+    <article class="work-frame">
+      <a class="work-cover" href="https://www.youtube.com/watch?v=Babdx26SjiU" target="_blank" rel="noopener" aria-label="Watch Shapes of Days on YouTube">
+        <img src="https://i.ytimg.com/vi/Babdx26SjiU/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/Babdx26SjiU/hqdefault.jpg'" alt="" loading="lazy" decoding="async" />
+        <span class="work-cover-title">Shapes of Days</span>
+        <span class="work-play" aria-hidden="true">&#9654;</span>
+      </a>
       <h3>Shapes of Days</h3>
       <p>Ryan, a quiet, introspective student in emotional and existential drift, observes more than he participates.</p>
-    </div>
+    </article>
 
-    <div class="project-card">
-      <div class="video-wrap">
-        <iframe src="https://www.youtube.com/embed/etzh6KZOzlY" title="FLAGGED" loading="lazy" allowfullscreen></iframe>
-      </div>
-      <div class="project-cat">Documentary</div>
+    <article class="work-frame">
+      <a class="work-cover" href="https://www.youtube.com/watch?v=etzh6KZOzlY" target="_blank" rel="noopener" aria-label="Watch FLAGGED on YouTube">
+        <img src="https://i.ytimg.com/vi/etzh6KZOzlY/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/etzh6KZOzlY/hqdefault.jpg'" alt="" loading="lazy" decoding="async" />
+        <span class="work-cover-title">FLAGGED</span>
+        <span class="work-play" aria-hidden="true">&#9654;</span>
+      </a>
       <h3>FLAGGED</h3>
       <p>A two-part documentary on student integration at the University of Edinburgh, examining lived experience and the structural barriers behind it.</p>
-    </div>
+    </article>
 
-    <div class="project-card">
-      <div class="video-wrap">
-        <iframe src="https://www.youtube.com/embed/SJnMXIPeoEc" title="Medics Reveal Promo" loading="lazy" allowfullscreen></iframe>
-      </div>
-      <div class="project-cat">Client Work &amp; Social</div>
+    <article class="work-frame">
+      <a class="work-cover" href="https://www.youtube.com/watch?v=SJnMXIPeoEc" target="_blank" rel="noopener" aria-label="Watch Medics Reveal Promo on YouTube">
+        <img src="https://i.ytimg.com/vi/SJnMXIPeoEc/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/SJnMXIPeoEc/hqdefault.jpg'" alt="" loading="lazy" decoding="async" />
+        <span class="work-cover-title">Medics Reveal Promo</span>
+        <span class="work-play" aria-hidden="true">&#9654;</span>
+      </a>
       <h3>Medics Reveal Promo</h3>
       <p>Promotional content for the Medics' Reveal show at the Usher Hall, Edinburgh.</p>
-    </div>
+    </article>
 
-    <div class="project-card">
-      <div class="video-wrap">
-        <iframe src="https://www.youtube.com/embed/videoseries?list=PLFJXr-o-H0SEIljAUgJ6YQqlXrkiVCLIo" title="Cavell for Congress playlist" loading="lazy" allowfullscreen></iframe>
-      </div>
-      <div class="project-cat">Client Work</div>
+    <article class="work-frame">
+      <a class="work-cover work-cover-plain" href="https://www.youtube.com/playlist?list=PLFJXr-o-H0SEIljAUgJ6YQqlXrkiVCLIo" target="_blank" rel="noopener" aria-label="Watch Cavell for Congress on YouTube">
+        <span class="work-cover-title">Cavell for Congress</span>
+        <span class="work-play" aria-hidden="true">&#9654;</span>
+      </a>
       <h3>Cavell for Congress</h3>
       <p>Produced most of the campaign's video content, alongside social graphics and broader communications strategy.</p>
-    </div>
+    </article>
 
-    <div class="project-card">
-      <div class="video-wrap">
-        <iframe src="https://www.youtube.com/embed/videoseries?list=PLFJXr-o-H0SH7i_MYg70GyR4T_lhar2Cp" title="How to Citizen playlist" loading="lazy" allowfullscreen></iframe>
-      </div>
-      <div class="project-cat">Client Work</div>
+    <article class="work-frame">
+      <a class="work-cover work-cover-plain" href="https://www.youtube.com/playlist?list=PLFJXr-o-H0SH7i_MYg70GyR4T_lhar2Cp" target="_blank" rel="noopener" aria-label="Watch How to Citizen on YouTube">
+        <span class="work-cover-title">How to Citizen</span>
+        <span class="work-play" aria-hidden="true">&#9654;</span>
+      </a>
       <h3>How to Citizen</h3>
       <p>Shaped episodes of an award-winning podcast into platform-specific cuts for digital and social audiences.</p>
-    </div>
+    </article>
+  </div>
 
-    <div class="project-card wide">
+  <div class="photo-block">
       <h3>Sports Photography</h3>
       <div class="gallery sports">
         <img src="images/sports7.jpg" alt="Sports" class="gallery-img" loading="lazy" decoding="async" />
@@ -912,7 +984,7 @@ button:focus-visible {
 
     </div>
 
-    <div class="project-card wide">
+  <div class="photo-block">
       <h3>Landscape Photography</h3>
       <div class="gallery landscape">
         <img src="images/landscape1.jpg" alt="Landscape" class="gallery-img" loading="lazy" decoding="async" />
@@ -926,7 +998,6 @@ button:focus-visible {
       </div>
 
     </div>
-  </div>
 </div>
 
 <div class="section-wrap" id="contact">
