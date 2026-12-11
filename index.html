@@ -5,15 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Leora Soibelman</title>
 <link rel="canonical" href="https://leorasoibelman.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%237c5cbf'/><text x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='400' text-anchor='middle' fill='white'>LS</text></svg>">
 <meta property="og:title" content="Leora Soibelman">
-<meta property="og:description" content="Sports producer and editor, telling stories about sport and culture that leave people having learned or felt something.">
+<meta property="og:description" content="Video producer and editor, telling stories about culture and sport that leave people having learned or felt something.">
 <meta property="og:url" content="https://leorasoibelman.com">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Leora Soibelman">
-<meta name="twitter:description" content="Sports producer and editor, telling stories about sport and culture that leave people having learned or felt something.">
+<meta name="twitter:description" content="Video producer and editor, telling stories about culture and sport that leave people having learned or felt something.">
 
 <script>
   window.va = window.va || function () {
@@ -39,8 +38,8 @@
   --accent-deep: #7c5cbf;
   --accent-light: rgba(176,150,236,0.12);
   --border: #30283f;
-  --serif: 'DM Serif Display', serif;
-  --sans: 'DM Sans', sans-serif;
+  --serif: Georgia, 'Times New Roman', serif;
+  --sans: Helvetica, Arial, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
 html {
@@ -90,14 +89,9 @@ nav {
   text-decoration: none;
 }
 
-.nav-name em {
-  color: var(--accent);
-  font-style: italic;
-}
-
 .nav-links {
   display: flex;
-  gap: 0.3rem;
+  gap: 1.1rem;
   list-style: none;
   flex-wrap: wrap;
 }
@@ -107,16 +101,13 @@ nav {
   font-weight: 500;
   color: var(--muted);
   text-decoration: none;
-  padding: 0.25rem 0.8rem;
-  border-radius: 999px;
   cursor: pointer;
-  transition: color 0.18s, background 0.18s;
+  transition: color 0.18s;
 }
 
 .nav-links a:hover,
 .nav-links a[aria-current="location"] {
   color: var(--text);
-  background: var(--accent-light);
 }
 
 /* HERO */
@@ -143,14 +134,9 @@ nav {
 
 .hero-name {
   font-family: var(--serif);
-  font-size: clamp(2.8rem, 6vw, 4.75rem);
+  font-size: clamp(2.4rem, 5.1vw, 4rem);
   line-height: 1.02;
   margin-bottom: 1rem;
-}
-
-.hero-name em {
-  color: var(--accent);
-  font-style: italic;
 }
 
 .hero-tagline {
@@ -162,43 +148,24 @@ nav {
 
 .hero-btns {
   display: flex;
-  gap: 0.6rem;
+  gap: 1.5rem;
   flex-wrap: wrap;
 }
 
 .btn {
   font-family: var(--sans);
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   font-weight: 600;
-  padding: 0.7rem 1.5rem;
-  background: var(--accent);
-  color: #16121f;
-  border: none;
-  border-radius: 999px;
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
   cursor: pointer;
-  text-decoration: none;
   display: inline-block;
-  transition:
-    background 0.18s,
-    border-color 0.18s,
-    color 0.18s,
-    transform 0.18s;
+  transition: color 0.18s;
 }
 
 .btn:hover {
-  background: #c3adf2;
-}
-
-.btn-outline {
-  background: transparent;
-  color: var(--text);
-  border: 1.5px solid var(--border);
-}
-
-.btn-outline:hover {
-  border-color: var(--accent);
   color: var(--accent);
-  background: transparent;
 }
 
 /* HERO BANNER */
@@ -310,7 +277,11 @@ nav {
   margin: 1rem 0 0;
 }
 
-.skills-text {
+.skills-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 1.5rem;
   color: var(--muted);
   font-size: 0.93rem;
   margin-top: 0.45rem;
@@ -471,10 +442,7 @@ nav {
 /* CONTACT */
 
 .contact-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2.5rem;
-  align-items: start;
+  max-width: 560px;
 }
 
 .contact-aside p {
@@ -494,7 +462,8 @@ nav {
   font-size: 0.9rem;
   font-weight: 500;
   color: var(--text);
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
   transition: color 0.18s;
 }
 
@@ -503,10 +472,7 @@ nav {
 }
 
 .contact-note {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 0.5rem;
-  padding: 1.1rem 1.25rem;
+  margin-top: 1.25rem;
   font-size: 0.88rem;
   color: var(--muted);
 }
@@ -594,10 +560,6 @@ button:focus-visible {
 }
 
 @media (hover: hover) {
-  .btn:hover {
-    transform: translateY(-1px);
-  }
-
   .project-card {
     transition: background 0.2s ease;
   }
@@ -611,8 +573,7 @@ button:focus-visible {
 
 @media (max-width: 900px) {
 
-  .about-grid,
-  .contact-grid {
+  .about-grid {
     grid-template-columns: 1fr;
     gap: 1.25rem;
   }
@@ -685,6 +646,10 @@ button:focus-visible {
     grid-template-columns: 1fr;
   }
 
+  .skills-list {
+    grid-template-columns: 1fr;
+  }
+
   .gallery.sports {
     grid-template-columns: repeat(2,1fr);
   }
@@ -712,9 +677,6 @@ button:focus-visible {
     transition: none !important;
   }
 
-  .btn:hover {
-    transform: none;
-  }
 }
 </style>
 </head>
@@ -727,7 +689,7 @@ button:focus-visible {
 </div>
 
 <nav>
-  <a href="#" class="nav-name">Leora <em>Soibelman</em></a>
+  <a href="#" class="nav-name">Leora Soibelman</a>
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
     <li><a href="#experience">Experience</a></li>
@@ -739,8 +701,8 @@ button:focus-visible {
 <section id="hero">
   <div class="hero-inner">
     <div class="hero-text">
-      <h1 class="hero-name">Leora<br><em>Soibelman</em></h1>
-      <p class="hero-tagline">Sports producer and editor, telling stories about sport and culture that leave people having learned or felt something.</p>
+      <h1 class="hero-name">Leora<br>Soibelman</h1>
+      <p class="hero-tagline">Video producer and editor, telling stories about culture and sport that leave people having learned or felt something.</p>
       <div class="hero-btns">
         <a href="#projects" class="btn">View My Work</a>
         <a href="#contact" class="btn btn-outline">Get in Touch</a>
@@ -769,15 +731,29 @@ button:focus-visible {
 
   <div class="about-grid">
     <div class="about-text">
-      <h2>Sports Media Producer &amp; Editor</h2>
-      <p class="location">Open to remote work or opportunities in Boston, New York, or London · Right to work in the UK &amp; EU</p>
-      <p>I'm a University of Edinburgh graduate with First Class Honours in Linguistics, which gave me a global outlook and a real appreciation for working across cultures. My work spans documentary, client video, short-form content, and live sports production.</p>
+      <h2>Video Producer and Editor</h2>
+      <p class="location">Open to remote work or opportunities in Boston, New York, or London, with the right to work in the UK &amp; EU</p>
+      <p>I'm a University of Edinburgh graduate with First Class Honours in Linguistics, which gave me a global outlook and a real appreciation for working across cultures. I work mainly in sports video, with other work spanning documentary, client video, short-form content, and live sports production.</p>
       <p>This summer I interned with the <strong>USTA's Video Services team</strong> and stayed on as a PA through the US Open, where I pitched, produced, and edited my own work for the US Open, USTA, and WTA social channels.</p>
       <p>As President of <strong>Edinburgh University Television</strong>, I led the station to a record <strong>8 nominations and 6 wins</strong> at national awards, including recognition from the Royal Television Society and NaSTA. I also write, with a byline in <a href="https://www.heyalma.com/i-didnt-expect-to-find-jewish-life-in-scotland-but-im-so-glad-i-did/" target="_blank">Hey Alma</a>.</p>
       <p>Outside of work, I'm a big Boston sports fan, love a good pub quiz, and am always happy to share fun language facts with anyone who will listen.</p>
 
       <p class="skills-label">Skills &amp; Tools</p>
-      <p class="skills-text">Premiere Pro, Avid Media Composer, After Effects, Photoshop, Canon C70, iconik, WSC Sports, monday.com, live event production, field production, media management, social-first editing, Spanish (limited working proficiency).</p>
+      <ul class="skills-list">
+        <li>Premiere Pro</li>
+        <li>Avid Media Composer</li>
+        <li>After Effects</li>
+        <li>Photoshop</li>
+        <li>Canon C70</li>
+        <li>iconik</li>
+        <li>WSC Sports</li>
+        <li>monday.com</li>
+        <li>Live event production</li>
+        <li>Field production</li>
+        <li>Media management</li>
+        <li>Social-first editing</li>
+        <li>Spanish (limited working proficiency)</li>
+      </ul>
     </div>
 
     <div class="about-photos">
@@ -792,6 +768,14 @@ button:focus-visible {
   </div>
 
   <div>
+    <div class="exp-item">
+      <div class="exp-date">Ongoing</div>
+      <div class="exp-role">
+        <h3>Freelance Video Editor</h3>
+        <p>Recent freelance editing for Tifo Football (The Athletic), the Laver Cup via JDOT Media Corp, and ATP Media. Freelance work has also spanned student film and political campaigns.</p>
+      </div>
+    </div>
+
     <div class="exp-item">
       <div class="exp-date">Jun – Sep 2026<br>NYC</div>
       <div class="exp-role">
@@ -837,14 +821,6 @@ button:focus-visible {
       </div>
     </div>
 
-    <div class="exp-item">
-      <div class="exp-date">Ongoing</div>
-      <div class="exp-role">
-        <h3>Freelance Producer &amp; Editor</h3>
-        <div class="company">Independent</div>
-        <p>Client video, documentary, and digital content across sports, culture, and branded storytelling.</p>
-      </div>
-    </div>
   </div>
 
   <div class="exp-cta">
@@ -878,7 +854,7 @@ button:focus-visible {
       <div class="project-cat">Narrative</div>
       <h3>TARASPOTTING</h3>
       <p>A mockumentary following an Edinburgh student with an overbearing ego and a cast of misfit actors as she attempts to direct a film inspired by Trainspotting.</p>
-      <div class="award-note">🏆 RTS Scotland 2025 · NaSTA Bronze 2024</div>
+      <div class="award-note">🏆 RTS Scotland 2025, NaSTA Bronze 2024</div>
     </div>
 
     <div class="project-card">
@@ -927,7 +903,6 @@ button:focus-visible {
     </div>
 
     <div class="project-card wide">
-      <div class="project-cat">Photography · Sports</div>
       <h3>Sports Photography</h3>
       <div class="gallery sports">
         <img src="images/sports7.jpg" alt="Sports" class="gallery-img" loading="lazy" decoding="async" />
@@ -938,7 +913,6 @@ button:focus-visible {
     </div>
 
     <div class="project-card wide">
-      <div class="project-cat">Photography · Landscape</div>
       <h3>Landscape Photography</h3>
       <div class="gallery landscape">
         <img src="images/landscape1.jpg" alt="Landscape" class="gallery-img" loading="lazy" decoding="async" />
