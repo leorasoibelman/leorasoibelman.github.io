@@ -347,10 +347,27 @@ nav {
 .work-cover {
   display: block;
   position: relative;
+  width: 100%;
   aspect-ratio: 16 / 9;
   background: #000;
   overflow: hidden;
-  text-decoration: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.work-cover:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.work-cover-frame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  background: #000;
 }
 
 .work-cover-plain {
@@ -364,25 +381,6 @@ nav {
   display: block;
 }
 
-.work-cover::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(10,8,15,0.72) 0%, rgba(10,8,15,0) 55%);
-}
-
-.work-cover-title {
-  position: absolute;
-  left: 1.1rem;
-  right: 3.25rem;
-  bottom: 0.95rem;
-  z-index: 1;
-  font-family: var(--serif);
-  font-size: 2rem;
-  line-height: 1.15;
-  color: #fff;
-}
-
 .work-play {
   position: absolute;
   right: 1.1rem;
@@ -391,6 +389,7 @@ nav {
   color: #fff;
   font-size: 1rem;
   line-height: 1;
+  text-shadow: 0 1px 6px rgba(0,0,0,0.85);
 }
 
 .work-frame h3 {
@@ -688,13 +687,7 @@ button:focus-visible {
     flex-basis: min(330px, 85vw);
   }
 
-  .work-cover-title {
-    font-size: 1.625rem;
-    left: 0.9rem;
-    bottom: 0.8rem;
-  }
-
-  .work-play {
+    .work-play {
     right: 0.9rem;
     bottom: 0.85rem;
   }
@@ -905,70 +898,72 @@ button:focus-visible {
 
   <div class="work-strip">
     <article class="work-frame">
-      <a class="work-cover" href="https://www.youtube.com/watch?v=mvjqtEFTc0M" target="_blank" rel="noopener" aria-label="Watch University of Edinburgh Sports Union: International Women's Day on YouTube">
+      <button type="button" class="work-cover" data-embed="https://www.youtube-nocookie.com/embed/mvjqtEFTc0M?autoplay=1&amp;rel=0" data-title="University of Edinburgh Sports Union: International Women's Day" aria-label="Play University of Edinburgh Sports Union: International Women's Day">
         <img src="https://i.ytimg.com/vi/mvjqtEFTc0M/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/mvjqtEFTc0M/hqdefault.jpg'" alt="" loading="lazy" decoding="async" />
-        <span class="work-cover-title">University of Edinburgh Sports Union: International Women's Day</span>
         <span class="work-play" aria-hidden="true">&#9654;</span>
-      </a>
+      </button>
+      <noscript><p><a href="https://www.youtube.com/watch?v=mvjqtEFTc0M" target="_blank" rel="noopener">Watch on YouTube</a></p></noscript>
       <h3>University of Edinburgh Sports Union: International Women's Day</h3>
       <p>A short produced for the University of Edinburgh Sports Union to mark International Women's Day.</p>
     </article>
 
     <article class="work-frame">
-      <a class="work-cover" href="https://www.youtube.com/watch?v=ynhiHpwuA4I" target="_blank" rel="noopener" aria-label="Watch TARASPOTTING on YouTube">
+      <button type="button" class="work-cover" data-embed="https://www.youtube-nocookie.com/embed/ynhiHpwuA4I?autoplay=1&amp;rel=0" data-title="TARASPOTTING" aria-label="Play TARASPOTTING">
         <img src="https://i.ytimg.com/vi/ynhiHpwuA4I/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/ynhiHpwuA4I/hqdefault.jpg'" alt="" loading="lazy" decoding="async" />
-        <span class="work-cover-title">TARASPOTTING</span>
         <span class="work-play" aria-hidden="true">&#9654;</span>
-      </a>
+      </button>
+      <noscript><p><a href="https://www.youtube.com/watch?v=ynhiHpwuA4I" target="_blank" rel="noopener">Watch on YouTube</a></p></noscript>
       <h3>TARASPOTTING</h3>
       <p>A mockumentary following an Edinburgh student with an overbearing ego and a cast of misfit actors as she attempts to direct a film inspired by Trainspotting.</p>
       <div class="award-note">🏆 RTS Scotland 2025, NaSTA Bronze 2024</div>
     </article>
 
     <article class="work-frame">
-      <a class="work-cover" href="https://www.youtube.com/watch?v=Babdx26SjiU" target="_blank" rel="noopener" aria-label="Watch Shapes of Days on YouTube">
+      <button type="button" class="work-cover" data-embed="https://www.youtube-nocookie.com/embed/Babdx26SjiU?autoplay=1&amp;rel=0" data-title="Shapes of Days" aria-label="Play Shapes of Days">
         <img src="https://i.ytimg.com/vi/Babdx26SjiU/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/Babdx26SjiU/hqdefault.jpg'" alt="" loading="lazy" decoding="async" />
-        <span class="work-cover-title">Shapes of Days</span>
         <span class="work-play" aria-hidden="true">&#9654;</span>
-      </a>
+      </button>
+      <noscript><p><a href="https://www.youtube.com/watch?v=Babdx26SjiU" target="_blank" rel="noopener">Watch on YouTube</a></p></noscript>
       <h3>Shapes of Days</h3>
       <p>Ryan, a quiet, introspective student in emotional and existential drift, observes more than he participates.</p>
     </article>
 
     <article class="work-frame">
-      <a class="work-cover" href="https://www.youtube.com/watch?v=etzh6KZOzlY" target="_blank" rel="noopener" aria-label="Watch FLAGGED on YouTube">
+      <button type="button" class="work-cover" data-embed="https://www.youtube-nocookie.com/embed/etzh6KZOzlY?autoplay=1&amp;rel=0" data-title="FLAGGED" aria-label="Play FLAGGED">
         <img src="https://i.ytimg.com/vi/etzh6KZOzlY/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/etzh6KZOzlY/hqdefault.jpg'" alt="" loading="lazy" decoding="async" />
-        <span class="work-cover-title">FLAGGED</span>
         <span class="work-play" aria-hidden="true">&#9654;</span>
-      </a>
+      </button>
+      <noscript><p><a href="https://www.youtube.com/watch?v=etzh6KZOzlY" target="_blank" rel="noopener">Watch on YouTube</a></p></noscript>
       <h3>FLAGGED</h3>
       <p>A two-part documentary on student integration at the University of Edinburgh, examining lived experience and the structural barriers behind it.</p>
     </article>
 
     <article class="work-frame">
-      <a class="work-cover" href="https://www.youtube.com/watch?v=SJnMXIPeoEc" target="_blank" rel="noopener" aria-label="Watch Medics Reveal Promo on YouTube">
+      <button type="button" class="work-cover" data-embed="https://www.youtube-nocookie.com/embed/SJnMXIPeoEc?autoplay=1&amp;rel=0" data-title="Medics Reveal Promo" aria-label="Play Medics Reveal Promo">
         <img src="https://i.ytimg.com/vi/SJnMXIPeoEc/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/SJnMXIPeoEc/hqdefault.jpg'" alt="" loading="lazy" decoding="async" />
-        <span class="work-cover-title">Medics Reveal Promo</span>
         <span class="work-play" aria-hidden="true">&#9654;</span>
-      </a>
+      </button>
+      <noscript><p><a href="https://www.youtube.com/watch?v=SJnMXIPeoEc" target="_blank" rel="noopener">Watch on YouTube</a></p></noscript>
       <h3>Medics Reveal Promo</h3>
       <p>Promotional content for the Medics' Reveal show at the Usher Hall, Edinburgh.</p>
     </article>
 
     <article class="work-frame">
-      <a class="work-cover work-cover-plain" href="https://www.youtube.com/playlist?list=PLFJXr-o-H0SEIljAUgJ6YQqlXrkiVCLIo" target="_blank" rel="noopener" aria-label="Watch Cavell for Congress on YouTube">
-        <span class="work-cover-title">Cavell for Congress</span>
+      <button type="button" class="work-cover" data-embed="https://www.youtube-nocookie.com/embed/videoseries?list=PLFJXr-o-H0SEIljAUgJ6YQqlXrkiVCLIo&amp;autoplay=1&amp;rel=0" data-title="Cavell for Congress" aria-label="Play Cavell for Congress">
+        <img src="https://i.ytimg.com/vi/-mWjxzE53rE/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/-mWjxzE53rE/hqdefault.jpg'" alt="Cavell for Congress" loading="lazy" decoding="async" />
         <span class="work-play" aria-hidden="true">&#9654;</span>
-      </a>
+      </button>
+      <noscript><p><a href="https://www.youtube.com/playlist?list=PLFJXr-o-H0SEIljAUgJ6YQqlXrkiVCLIo" target="_blank" rel="noopener">Watch on YouTube</a></p></noscript>
       <h3>Cavell for Congress</h3>
       <p>Produced most of the campaign's video content, alongside social graphics and broader communications strategy.</p>
     </article>
 
     <article class="work-frame">
-      <a class="work-cover work-cover-plain" href="https://www.youtube.com/playlist?list=PLFJXr-o-H0SH7i_MYg70GyR4T_lhar2Cp" target="_blank" rel="noopener" aria-label="Watch How to Citizen on YouTube">
-        <span class="work-cover-title">How to Citizen</span>
+      <button type="button" class="work-cover" data-embed="https://www.youtube-nocookie.com/embed/videoseries?list=PLFJXr-o-H0SH7i_MYg70GyR4T_lhar2Cp&amp;autoplay=1&amp;rel=0" data-title="How to Citizen" aria-label="Play How to Citizen">
+        <img src="https://i.ytimg.com/vi/1uQ9-mcivKg/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/1uQ9-mcivKg/hqdefault.jpg'" alt="How to Citizen" loading="lazy" decoding="async" />
         <span class="work-play" aria-hidden="true">&#9654;</span>
-      </a>
+      </button>
+      <noscript><p><a href="https://www.youtube.com/playlist?list=PLFJXr-o-H0SH7i_MYg70GyR4T_lhar2Cp" target="_blank" rel="noopener">Watch on YouTube</a></p></noscript>
       <h3>How to Citizen</h3>
       <p>Shaped episodes of an award-winning podcast into platform-specific cuts for digital and social audiences.</p>
     </article>
@@ -1117,6 +1112,20 @@ button:focus-visible {
     };
 
     img.src = img.dataset.base + extensions[0];
+  });
+
+
+  // Work strip: load the YouTube player only when a cover is clicked.
+  document.querySelectorAll('.work-cover[data-embed]').forEach(cover => {
+    cover.addEventListener('click', () => {
+      const frame = document.createElement('iframe');
+      frame.className = 'work-cover-frame';
+      frame.src = cover.dataset.embed;
+      frame.title = cover.dataset.title;
+      frame.allow = 'accelerometer; autoplay; encrypted-media; picture-in-picture';
+      frame.allowFullscreen = true;
+      cover.replaceWith(frame);
+    });
   });
 
   document.querySelectorAll('.gallery-img').forEach(img => {
